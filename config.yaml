@@ -1,0 +1,62 @@
+# ------------------------------------------------------------------------------------------
+#  Settings for the Research Discovery & Outreach Pipeline.
+#  You only need to change these when you want to tune the results.
+# ------------------------------------------------------------------------------------------
+
+paths:
+  interests_file: data/interests.txt     # your research interests, one per line
+  output_dir: output                     # Excel results are saved here
+  cache_dir: cache                       # saved web pages + Gemini answers (safe to delete)
+  log_dir: logs                          # a detailed log of every run
+
+llm:
+  # "interactions" = Google's newer Interactions API (recommended).
+  # "generate_content" = the older API. The client switches by itself if one is rejected.
+  api: interactions
+  model: gemini-3.5-flash-lite           # main model (free tier available)
+  fallback_model: gemini-3.1-flash-lite  # used automatically when the main model's daily quota runs out
+  embedding_model: gemini-embedding-001  # for semantic similarity
+  embedding_dimensions: 768
+  temperature:                           # empty = model default. Google recommends the default (1.0)
+                                         # for Gemini 3 models; lower values can cause loops.
+  thinking_level: low                    # low is fast; "medium" can judge slightly better but is slower
+  requests_per_minute: 10                # stay under your free-tier limit (see Google AI Studio)
+  max_retries: 6
+  timeout_seconds: 180
+
+crawler:
+  target_people: 300          # keep searching the whole university website until this many people are
+                              # seen (or the page budget is used). 0 = read only the page you give
+  give_up_after: 60           # stop the search when this many pages in a row bring nobody new
+  max_discovery_pages: 300    # page budget for that search (about 1 second per page)
+  max_depth: 3                # how many clicks away from the start page to explore
+  max_listing_pages: 100      # max faculty directory pages (including "Next" pages)
+  max_profiles: 0             # max profile pages to read; 0 = no limit
+  fetch_profile_pages: true   # open each professor's own page for more detail (recommended)
+  follow_external_profiles: true   # also open profiles hosted elsewhere (e.g. sites.google.com)
+  request_delay_seconds: 1.0  # pause between requests to the same site (be polite)
+  timeout_seconds: 20
+  respect_robots_txt: true    # keep this true
+  verify_ssl: true            # set false only for a trusted site with a broken certificate
+  render_javascript: false    # true for sites that build pages with JavaScript (needs Playwright)
+  browser_executable_path: "" # optional path to Chrome/Chromium for render_javascript
+  page_cache_days: 7          # reuse downloaded pages for this many days
+
+extraction:
+  listing_max_chars: 30000    # longer directory pages are split into several Gemini calls
+  profile_max_chars: 6000     # text kept from each profile page
+  profile_batch_size: 4       # profile pages per Gemini call
+
+publications:
+  enabled: true               # no research text on the page? look up the professor's papers in
+                              # OpenAlex (free; sends only the professor's name and university)
+
+matching:
+  min_alignment_score: 30     # professors scoring below this are removed (0-100)
+  llm_weight: 1.0             # Match Score = Gemini judgment (similarity breaks ties).
+  semantic_weight: 0.0        # > 0 blends in embedding similarity (rescaled within each run)
+  judge_batch_size: 10        # professors per Gemini scoring call
+  max_llm_candidates: 150     # only the most similar N professors are scored by Gemini (0 = all)
+
+output:
+  include_excluded_sheet: false   # true adds a "Filtered Out" sheet to check what was removed

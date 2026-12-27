@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><title>Faculty | JS Department | Northfield Institute of Technology</title>
+<script src="a.js"></script><script src="b.js"></script><script src="c.js"></script><script src="d.js"></script></head>
+<body><div id="app">Loading...</div>
+<script>
+  const people = [
+    ["Dr. Kiran Bose", "Professor", "EMG signal processing, motor neuroscience"],
+    ["Dr. Isha Verma", "Assistant Professor", "Gait analysis, wearable sensors"],
+    ["Prof. Daniel Thomas", "Professor", "Fluid mechanics"],
+    ["Dr. Priya Raman", "Associate Professor", "Biomechanics, sports science"]
+  ];
+  document.getElementById("app").innerHTML = people.map(p =>
+    `<div class="faculty-card"><h3>${p[0]}</h3><p>${p[1]}</p><p>Research: ${p[2]}</p></div>`).join("");
+</script>
+</body></html>

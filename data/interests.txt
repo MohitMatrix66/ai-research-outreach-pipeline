@@ -1,0 +1,11 @@
+# EXAMPLE LIST: replace the lines below with YOUR interests.
+# Your research interests, one per line. These matter MORE than the resume when matching.
+# Be specific ("surface EMG signal processing", not just "biomedical"). Edit this list freely.
+# Lines starting with # are ignored.
+
+Surface EMG signal processing
+Gait analysis and gait cycle segmentation
+Biomechanics of human locomotion
+Muscle synergy analysis (non-negative matrix factorization)
+Muscle fatigue analysis (iEMG, median frequency)
+Biomedical signal processing with machine learning

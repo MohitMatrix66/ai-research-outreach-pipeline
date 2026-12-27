@@ -1,0 +1,16 @@
+Test Student
+B.Tech + M.Tech (Dual Degree), Biomedical Engineering, Example Institute of Technology
+Email: test.student@example.com | Phone: +91 98765 43210 | github.com/teststudent
+
+RESEARCH EXPERIENCE
+Gait cycle segmentation from surface EMG (2025 - present)
+- Built a Python pipeline to segment gait cycles from surface EMG recorded during open-eye and closed-eye walking.
+- Computed integrated EMG (iEMG) and median frequency (MDF) to study muscle fatigue.
+- Extracted muscle synergies with non-negative matrix factorization (NMF).
+- Signal processing: band-pass filtering, wavelet denoising, envelope detection.
+
+SKILLS
+Python, NumPy, SciPy, Pandas, Matplotlib, scikit-learn, MATLAB, signal processing, machine learning.
+
+INTERESTS
+Biomechanics, neuromuscular control, wearable sensors, rehabilitation engineering.

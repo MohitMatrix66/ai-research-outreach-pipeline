@@ -1,0 +1,6 @@
+# Test interest list (one per line)
+Surface EMG signal processing
+Gait analysis
+Biomechanics of human locomotion
+Muscle synergy analysis
+Wearable sensors

@@ -1,0 +1,18 @@
+# Core
+google-genai>=3.12,<4.0
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.0
+pandas>=2.0
+openpyxl>=3.1
+pydantic>=2.6
+pypdf>=4.0
+python-docx>=1.1
+python-dotenv>=1.0
+PyYAML>=6.0
+tqdm>=4.66
+tldextract>=5.1
+
+# Optional, only for websites that need JavaScript (crawler.render_javascript: true):
+#   pip install playwright
+#   playwright install chromium

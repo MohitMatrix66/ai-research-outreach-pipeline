@@ -1,0 +1,27 @@
+# Secrets and personal data: never upload these
+.env
+data/*
+!data/interests.txt
+!data/README.md
+
+# Pipeline output, caches and logs
+output/*
+!output/.gitkeep
+cache/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*.xlsx
